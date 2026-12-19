@@ -3,6 +3,10 @@ const app=express();
 const chalk = require("chalk");
 
 
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
+
+
 //app.use s ham middleware banate hai 
 app.use((req,res,next)=>{
     console.log(chalk.hex('#FF007F').bold("Middle Ware chalra hai..."));
@@ -47,4 +51,4 @@ app.use((err,req,res,next)=>{
 
 app.listen(3000)
 
-console.log(chalk.magenta("Appp is running on port 3000"))
+console.log(chalk.magenta("Appp is running on port http://localhost:3000"))
